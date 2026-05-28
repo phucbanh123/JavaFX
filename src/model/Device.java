@@ -1,10 +1,13 @@
 package model;
 
-public class Device {
-	private int id;
+import java.io.Serializable;
+
+public class Device implements Serializable {
+	private static final long serialVersionUID = 1L;
+	private String id; // Đổi từ int sang String
 	private String name;
-	private int typeId; // khóa ngoại sang device_types.id
-	private int statusId; // khóa ngoại sang device_statuses.id
+	private String typeId; // Đổi khóa ngoại sang String
+	private String statusId; // Đổi khóa ngoại sang String
 	private double price;
 	private int quantity;
 	private String note;
@@ -12,7 +15,7 @@ public class Device {
 	public Device() {
 	}
 
-	public Device(int id, String name, int typeId, int statusId, double price, int quantity, String note) {
+	public Device(String id, String name, String typeId, String statusId, double price, int quantity, String note) {
 		this.id = id;
 		this.name = name;
 		this.typeId = typeId;
@@ -22,12 +25,12 @@ public class Device {
 		this.note = note;
 	}
 
-	// getter / setter
-	public int getId() {
+	// Đổi toàn bộ Getter / Setter của id, typeId, statusId sang String
+	public String getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 
@@ -39,19 +42,19 @@ public class Device {
 		this.name = name;
 	}
 
-	public int getTypeId() {
+	public String getTypeId() {
 		return typeId;
 	}
 
-	public void setTypeId(int typeId) {
+	public void setTypeId(String typeId) {
 		this.typeId = typeId;
 	}
 
-	public int getStatusId() {
+	public String getStatusId() {
 		return statusId;
 	}
 
-	public void setStatusId(int statusId) {
+	public void setStatusId(String statusId) {
 		this.statusId = statusId;
 	}
 
@@ -78,5 +81,5 @@ public class Device {
 	public void setNote(String note) {
 		this.note = note;
 	}
-	
+
 }

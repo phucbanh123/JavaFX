@@ -1,6 +1,9 @@
 package model;
 
-public class ReportSummary {
+import java.io.Serializable;
+
+public class ReportSummary implements Serializable {
+	private static final long serialVersionUID = 1L;
 	private long totalDevices; // tổng số thiết bị (số dòng)
 	private long totalQuantity; // tổng số lượng (sum quantity)
 	private double totalValue; // tổng giá trị (sum price * quantity)

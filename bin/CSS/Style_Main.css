@@ -1,0 +1,21 @@
+.boVien{
+	-fx-background-radius: 50;
+}
+.nenCenter{
+	-fx-background-color: #d3dff3;
+}
+.menu{
+	-fx-background-color: #ffffff;
+	-fx-background-radius: 30;
+}
+.avatar{
+	-fx-background-color: transparent;
+}
+.active-menu-btn {
+    -fx-background-color: #E2E4E8 !important; /* Màu xám nhạt */
+    -fx-background-radius: 50; /* Bo góc cho mềm mại */
+}
+.btn:hover{
+	-fx-background-color: e7e9ed;
+	-fx-background-radius: 50;
+}

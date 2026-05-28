@@ -12,11 +12,11 @@ public class UserService {
 		return userDAO.existsByUsername(username.trim());
 	}
 
-	public User getUser(int id) {
+	public User getUser(String id) {
 		return userDAO.getUserById(id);
 	}
 
-	public boolean idExists(int id) {
+	public boolean idExists(String id) {
 		return userDAO.getUserById(id) != null;
 	}
 
@@ -43,7 +43,7 @@ public class UserService {
 		return userDAO.insert(u);
 	}
 
-	public boolean deleteUser(int id) {
+	public boolean deleteUser(String id) {
 		return userDAO.deleteUser(id);
 	}
 
@@ -59,7 +59,7 @@ public class UserService {
 		return userDAO.existsByUsername(username);
 	}
 
-	public boolean existsByUsernameExceptId(String username, int id) {
+	public boolean existsByUsernameExceptId(String username, String id) {
 		return userDAO.existsByUsernameExceptId(username, id);
 	}
 }

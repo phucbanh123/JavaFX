@@ -19,7 +19,7 @@ public class DeviceTypeService {
 		return deviceTypeDAO.update(dt);
 	}
 
-	public boolean delete(int id) {
+	public boolean delete(String id) {
 		return deviceTypeDAO.delete(id);
 	}
 
@@ -27,7 +27,7 @@ public class DeviceTypeService {
 		return deviceTypeDAO.existsByName(name);
 	}
 
-	public boolean existsByNameExceptId(String name, int id) {
+	public boolean existsByNameExceptId(String name, String id) {
 		return deviceTypeDAO.existsByNameExceptId(name, id);
 	}
 }

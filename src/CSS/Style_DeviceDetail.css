@@ -1,0 +1,183 @@
+.modern-card {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 5);
+}.modern-card > .title {
+    -fx-background-color: white; 
+    -fx-background-radius: 10 10 0 0; 
+    -fx-border-color: transparent transparent #e0e0e0 transparent; 
+    -fx-padding: 10 15 10 15; 
+}
+
+
+.modern-card > .title > .text {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333; 
+    -fx-font-size: 14px;
+}
+
+
+.modern-card > .content {
+    -fx-background-color: white; 
+    -fx-background-radius: 0 0 10 10; 
+    -fx-border-color: transparent; 
+    -fx-padding: 15;
+}
+.modern-btn {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6; 
+    -fx-padding: 8 20 8 20; 
+    -fx-cursor: hand; 
+    -fx-effect: null; 
+}
+
+
+.btn-primary {
+    -fx-background-color: #2D75FA; 
+    -fx-text-fill: white;
+}
+.btn-primary:hover {
+    -fx-background-color: #1A5DD9; 
+}
+.btn-secondary {
+    -fx-background-color: #ff0000;
+    -fx-text-fill: #ffffff; 
+}
+.btn-secondary:hover {
+    -fx-background-color: #cc0000;
+}
+.btn-third {
+    -fx-background-color: #2056b9;
+    -fx-text-fill: #ffffff; 
+}
+.btn-third:hover {
+    -fx-background-color: #173e85;
+}
+.btn-fourt {
+    -fx-background-color:  #ecf0f1;
+    -fx-text-fill: #000000; 
+}
+.btn-fourt:hover {
+    -fx-background-color: #babdbe;
+}
+.modern-input {
+    -fx-background-color: #ffffff; 
+    -fx-border-color: #d9d9d9; 
+    -fx-border-radius: 6; 
+    -fx-background-radius: 6; 
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 13px;
+    -fx-effect: null; 
+}
+
+
+.modern-input:focused {
+    -fx-border-color: #2D75FA;
+    -fx-border-width: 1.5px;
+}
+.modern-combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: null; 
+    -fx-cursor: hand;
+}
+
+
+.modern-combo-box:focused {
+    -fx-border-color: #d9d9d9;
+    -fx-border-width: 1.5px;
+}
+
+
+.modern-combo-box > .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #333333;
+    -fx-font-size: 13px;
+    -fx-padding: 5 10 5 10;
+}
+
+
+.modern-combo-box .arrow-button {
+    -fx-background-color: transparent; 
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 10;
+}
+
+
+.modern-combo-box .arrow {
+    -fx-background-color: #8c8c8c; 
+}
+
+
+
+
+.modern-combo-box .combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d9d9d9;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 4); 
+}
+
+
+.modern-combo-box .combo-box-popup .list-cell {
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #333333;
+    -fx-cursor: hand;
+}
+
+
+.modern-combo-box .combo-box-popup .list-cell:hover,
+.modern-combo-box .combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #F0F5FF;
+    -fx-text-fill: #2D75FA;
+}
+
+
+.modern-combo-box .combo-box-popup .list-cell:selected {
+    -fx-background-color: #E6F0FF;
+    -fx-text-fill: #2D75FA;
+    -fx-font-weight: bold;
+}
+.modern-table {
+    -fx-background-color: white;
+    -fx-border-color: transparent; 
+}
+
+
+.modern-table .column-header-background {
+    -fx-background-color: #e4e4e4; 
+    -fx-border-color: transparent transparent #E0E0E0 transparent; 
+    -fx-padding: 0 0 5 0;
+}
+
+
+.modern-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 40px; 
+    -fx-border-color: transparent; 
+}
+
+.modern-table .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+
+.modern-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #f0f0f0 transparent;
+}
+
+
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #F0F5FF; 
+}
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #E6F0FF; 
+}
+.modern-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #333333; 
+}

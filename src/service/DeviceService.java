@@ -20,7 +20,7 @@ public class DeviceService {
 		return deviceDAO.update(d);
 	}
 
-	public boolean delete(int id) {
+	public boolean delete(String id) {
 		return deviceDAO.delete(id);
 	}
 
@@ -28,15 +28,15 @@ public class DeviceService {
 		return deviceDAO.existsByName(name);
 	}
 
-	public boolean existsByNameExceptId(String name, int id) {
+	public boolean existsByNameExceptId(String name, String id) {
 		return deviceDAO.existsByNameExceptId(name, id);
 	}
 
-	public List<Device> search(Double minPrice, Double maxPrice, int typeId, int statusId, String keyword) {
+	public List<Device> search(Double minPrice, Double maxPrice, String typeId, String statusId, String keyword) {
 		return deviceDAO.findDevices(minPrice, maxPrice, typeId, statusId, keyword);
 	}
 
-	public boolean updateStatusAndNote(int id, int statusId, String note) {
+	public boolean updateStatusAndNote(String id, String statusId, String note) {
 		return deviceDAO.updateStatusAndNote(id, statusId, note);
 	}
 

@@ -1,4 +1,5 @@
 package dao;
+
 import model.Device;
 import model.DeviceStatus;
 import model.DeviceType;
@@ -14,7 +15,7 @@ public class ReportDAO {
 	private final DeviceTypeDAO typeDAO = new DeviceTypeDAO();
 	private final DeviceStatusDAO statusDAO = new DeviceStatusDAO();
 
-	// TÓM TẮT CHUNG
+	// TÓM TẮT CHUNG (Không cần sửa vì đoạn này tính tổng toàn bộ)
 	public ReportSummary getSummary() {
 		List<Device> devices = deviceDAO.findAll();
 		ReportSummary summary = new ReportSummary();
@@ -32,9 +33,12 @@ public class ReportDAO {
 		List<Device> devices = deviceDAO.findAll();
 
 		for (DeviceType type : typeDAO.getAll()) {
-			long totalQty = devices.stream().filter(d -> d.getTypeId() == type.getId())
+			// SỬA LỖI: Chuyển '==' thành '.equals()' và kiểm tra null an toàn
+			long totalQty = devices.stream()
+					.filter(d -> d.getTypeId() != null && d.getTypeId().equals(type.getId()))
 					.mapToLong(Device::getQuantity).sum();
-			if(totalQty > 0) { // Chỉ hiển thị các loại có số lượng
+			
+			if (totalQty > 0) { // Chỉ hiển thị các loại có số lượng
 				list.add(new StatisticItem(type.getName(), totalQty));
 			}
 		}
@@ -47,9 +51,12 @@ public class ReportDAO {
 		List<Device> devices = deviceDAO.findAll();
 
 		for (DeviceStatus status : statusDAO.findAll()) {
-			long totalQty = devices.stream().filter(d -> d.getStatusId() == status.getId())
+			// SỬA LỖI: Chuyển '==' thành '.equals()' và kiểm tra null an toàn
+			long totalQty = devices.stream()
+					.filter(d -> d.getStatusId() != null && d.getStatusId().equals(status.getId()))
 					.mapToLong(Device::getQuantity).sum();
-			if(totalQty > 0) {
+			
+			if (totalQty > 0) {
 				list.add(new StatisticItem(status.getName(), totalQty));
 			}
 		}

@@ -1,8 +1,10 @@
 package model;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class DeviceDetail {
+public class DeviceDetail implements Serializable {
+	private static final long serialVersionUID = 1L;
 
 	private String description;
 	private String spec;

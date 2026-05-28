@@ -1,40 +1,35 @@
 package service;
 
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import java.io.File;
-import java.io.FileReader;
-import java.io.Reader;
-import java.lang.reflect.Type;
+import java.io.FileInputStream;
+import java.io.ObjectInputStream;
 import java.util.Map;
 
 import model.DeviceDetail;
 
 public class DeviceDetailLoader {
-	private static final String FILE_NAME = "device_details.json";
+	private static final String FILE_NAME = "device_details.bin";
 
-	public static DeviceDetail getDetail(int id) {
+	@SuppressWarnings("unchecked")
+	public static DeviceDetail getDetail(String id) {
 		File file = new File(FILE_NAME);
 		
-		// Nếu chưa có file JSON, trả về null. 
-		// (DeviceDetailDialog của bạn đã xử lý trường hợp null rất tốt nên sẽ không bị lỗi)
 		if (!file.exists()) {
 			return null; 
 		}
 
-		try (Reader reader = new FileReader(file)) {
-			Gson gson = new Gson();
+		try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+			Object obj = ois.readObject();
 			
-			// Cấu trúc JSON sẽ là một Map với Key là ID (chuỗi) và Value là object DeviceDetail
-			Type type = new TypeToken<Map<String, DeviceDetail>>() {}.getType();
-			Map<String, DeviceDetail> map = gson.fromJson(reader, type);
-
-			// Kiểm tra xem trong file JSON có chứa id đang click không
-			if (map != null && map.containsKey(String.valueOf(id))) {
-				return map.get(String.valueOf(id));
+			if (obj instanceof Map) {
+				Map<String, DeviceDetail> map = (Map<String, DeviceDetail>) obj;
+				
+				if (map != null && map.containsKey(id)) {
+					return map.get(id);
+				}
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			System.err.println("Lỗi load chi tiết thiết bị từ file nhị phân: " + e.getMessage());
 		}
 
 		return null;

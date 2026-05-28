@@ -1,25 +1,28 @@
 // model/DeviceType.java
 package model;
 
-public class DeviceType {
-	private int id;
+import java.io.Serializable;
+
+public class DeviceType implements Serializable {
+	private static final long serialVersionUID = 1L;
+	private String id;
 	private String name;
 	private String note;
 
 	public DeviceType() {
 	}
 
-	public DeviceType(int id, String name, String note) {
+	public DeviceType(String id, String name, String note) {
 		this.id = id;
 		this.name = name;
 		this.note = note;
 	}
 
-	public int getId() {
+	public String getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 

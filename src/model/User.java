@@ -1,7 +1,10 @@
 package model;
 
-public class User {
-	private int id;
+import java.io.Serializable;
+
+public class User implements Serializable {
+	private static final long serialVersionUID = 1L;
+	private String id;
 	private String username;
 	private String password;
 	private String email;
@@ -16,7 +19,7 @@ public class User {
 	public User() {
 	}
 
-	public User(int id, String username, String password, String email, String role, String lastName, String firstName,
+	public User(String id, String username, String password, String email, String role, String lastName, String firstName,
 			String phoneNumber, String hometown, String securityQuestion, String securityAnswer) {
 		super();
 		this.id = id;
@@ -47,7 +50,7 @@ public class User {
 		this.securityAnswer = securityAnswer;
 	}
 
-	public int getId() {
+	public String getId() {
 		return id;
 	}
 
@@ -83,7 +86,7 @@ public class User {
 		return hometown;
 	}
 
-	public void setId(int id) {
+	public void setId(String id) {
 		this.id = id;
 	}
 

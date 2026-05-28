@@ -20,11 +20,11 @@ public class DeviceStatusService {
 		return dao.update(status);
 	}
 
-	public boolean delete(int id) {
+	public boolean delete(String id) {
 		return dao.delete(id);
 	}
 
-	public DeviceStatus findById(int id) {
+	public DeviceStatus findById(String id) {
 		return dao.findById(id);
 	}
 }

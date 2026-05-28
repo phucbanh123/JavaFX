@@ -1,27 +1,20 @@
 package dao;
 
-import java.lang.reflect.Type;
 import java.util.List;
-
-import com.google.gson.reflect.TypeToken;
+import java.util.UUID;
 
 import model.DeviceType;
 
 public class DeviceTypeDAO {
-	private static final String FILE_NAME = "device_types.json";
-	private static final Type LIST_TYPE = new TypeToken<List<DeviceType>>() {}.getType();
+	private static final String FILE_NAME = "device_types.bin";
 
 	public List<DeviceType> getAll() {
-		return FileDB.readListFromFile(FILE_NAME, LIST_TYPE);
-	}
-
-	private int getNextId(List<DeviceType> list) {
-		return list.stream().mapToInt(DeviceType::getId).max().orElse(0) + 1;
+		return FileDB.readListFromFile(FILE_NAME);
 	}
 
 	public boolean add(DeviceType dt) {
 		List<DeviceType> list = getAll();
-		dt.setId(getNextId(list));
+		dt.setId(UUID.randomUUID().toString());
 		list.add(dt);
 		return FileDB.writeListToFile(FILE_NAME, list);
 	}
@@ -29,7 +22,7 @@ public class DeviceTypeDAO {
 	public boolean update(DeviceType dt) {
 		List<DeviceType> list = getAll();
 		for (int i = 0; i < list.size(); i++) {
-			if (list.get(i).getId() == dt.getId()) {
+			if (list.get(i).getId().equals(dt.getId())) {
 				list.set(i, dt);
 				return FileDB.writeListToFile(FILE_NAME, list);
 			}
@@ -37,9 +30,9 @@ public class DeviceTypeDAO {
 		return false;
 	}
 
-	public boolean delete(int id) {
+	public boolean delete(String id) {
 		List<DeviceType> list = getAll();
-		boolean removed = list.removeIf(dt -> dt.getId() == id);
+		boolean removed = list.removeIf(dt -> dt.getId().equals(id));
 		return removed && FileDB.writeListToFile(FILE_NAME, list);
 	}
 
@@ -47,7 +40,7 @@ public class DeviceTypeDAO {
 		return getAll().stream().anyMatch(dt -> dt.getName().equalsIgnoreCase(name));
 	}
 
-	public boolean existsByNameExceptId(String name, int id) {
-		return getAll().stream().anyMatch(dt -> dt.getName().equalsIgnoreCase(name) && dt.getId() != id);
+	public boolean existsByNameExceptId(String name, String id) {
+		return getAll().stream().anyMatch(dt -> dt.getName().equalsIgnoreCase(name) && !dt.getId().equals(id));
 	}
 }

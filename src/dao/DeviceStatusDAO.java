@@ -1,30 +1,21 @@
 package dao;
 
-import java.lang.reflect.Type;
 import java.util.List;
-
-import com.google.gson.reflect.TypeToken;
+import java.util.UUID;
 
 import model.DeviceStatus;
 
 public class DeviceStatusDAO {
-	private static final String FILE_NAME = "device_statuses.json";
-	private static final Type LIST_TYPE = new TypeToken<List<DeviceStatus>>() {}.getType();
+	private static final String FILE_NAME = "device_statuses.bin";
 
-	// Lấy danh sách tất cả tình trạng thiết bị
 	public List<DeviceStatus> findAll() {
-		return FileDB.readListFromFile(FILE_NAME, LIST_TYPE);
+		return FileDB.readListFromFile(FILE_NAME);
 	}
 
-	// Tự động tạo ID mới tăng dần
-	private int getNextId(List<DeviceStatus> list) {
-		return list.stream().mapToInt(DeviceStatus::getId).max().orElse(0) + 1;
-	}
-
-	// Thêm mới tình trạng thiết bị
+	// Thêm mới tình trạng thiết bị với ID String random
 	public boolean insert(DeviceStatus status) {
 		List<DeviceStatus> list = findAll();
-		status.setId(getNextId(list));
+		status.setId(UUID.randomUUID().toString());
 		list.add(status);
 		return FileDB.writeListToFile(FILE_NAME, list);
 	}
@@ -33,7 +24,7 @@ public class DeviceStatusDAO {
 	public boolean update(DeviceStatus status) {
 		List<DeviceStatus> list = findAll();
 		for (int i = 0; i < list.size(); i++) {
-			if (list.get(i).getId() == status.getId()) {
+			if (list.get(i).getId().equals(status.getId())) {
 				list.set(i, status);
 				return FileDB.writeListToFile(FILE_NAME, list);
 			}
@@ -42,17 +33,14 @@ public class DeviceStatusDAO {
 	}
 
 	// Xóa tình trạng theo ID
-	public boolean delete(int id) {
+	public boolean delete(String id) {
 		List<DeviceStatus> list = findAll();
-		boolean removed = list.removeIf(status -> status.getId() == id);
+		boolean removed = list.removeIf(status -> status.getId().equals(id));
 		return removed && FileDB.writeListToFile(FILE_NAME, list);
 	}
 
 	// Tìm kiếm tình trạng theo ID
-	public DeviceStatus findById(int id) {
-		return findAll().stream()
-				.filter(status -> status.getId() == id)
-				.findFirst()
-				.orElse(null);
+	public DeviceStatus findById(String id) {
+		return findAll().stream().filter(status -> status.getId().equals(id)).findFirst().orElse(null);
 	}
 }
